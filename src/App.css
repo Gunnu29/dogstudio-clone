@@ -1,0 +1,200 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,body, #root{
+  width: 100%;
+  background-color: black;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: whitesmoke;
+}
+main{
+  position: relative;
+}
+section{
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+
+#canvas-elem::after{
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background-image: url(/models/background-m.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: all 0.3s linear;
+}
+#one{
+  nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem;
+    padding-right: 3.5rem;
+
+  .red{
+  color: red;
+ }
+  svg{
+    max-width: 5rem;
+    width: 100%;
+    height: 100%;
+  }
+  }
+  .middle {
+    display: flex;
+    gap: 5rem;
+
+    .left,
+    .right {
+      width: 50%;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-block: 4rem;
+    }
+
+    h1 {
+      font-size: 4.3rem;
+      line-height: 0.8;
+      text-align: right;
+    }
+
+  }
+
+  .bottom {
+
+    display: flex;
+    gap: 5rem;
+
+    .left,
+    .right {
+      width: 50%;
+    }
+
+    .right {
+      p {
+        font-weight: 200;
+        line-height: 1.5;
+      }
+    }
+
+  }
+
+  .first-line {
+    width: 25rem;
+    background-color: rgba(255, 0, 0, 0.296);
+    height: 1px;
+    position: absolute;
+    transform: rotate(45deg) translate(-3rem, -10rem);
+  }
+
+  .second-line {
+    width: 10rem;
+    background-color: rgba(255, 0, 0, 0.296);
+    height: 1px;
+    position: absolute;
+    transform: rotate(135deg);
+    top: 23%;
+    right: 8%;
+  }
+
+ 
+}
+
+#two {
+  .titles {
+    display: flex;
+    flex-direction: column;
+    padding-left: 17rem;
+    margin-block: 10rem;
+
+    .title {
+      display: flex;
+      gap: 4rem;
+      opacity: 0.3;
+      padding-block: 2rem;
+      transition: all 0.3s linear;
+      cursor: pointer;
+
+      h1 {
+        font-size: 3.2rem;
+        font-weight: 100;
+        line-height: 0.7;
+      }
+
+      small {
+        margin-top: 0.6rem;
+        font-size: 0.5rem;
+      }
+
+    }
+
+    .title:hover {
+      opacity: 1;
+    }
+  }
+}
+main:has(#two .title:hover) #canvas-elem::after{
+  opacity: 0;
+}
+.images {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+
+  img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: all 0.3s linear;
+  }
+
+} 
+main:has(#two .title[img-title="tommorowland"]:hover) .images #tommorowland {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+main:has(#two .title[img-title="navy-pier"]:hover) .images #navy-pier {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+
+main:has(#two .title[img-title="msi"]:hover) .images #msi {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+
+main:has(#two .title[img-title="phone"]:hover) .images #phone {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+
+main:has(#two .title[img-title="kikk"]:hover) .images #kikk {
+  opacity: 1;
+  background-color: rgba(1, 15, 92, 0.679);
+}
+main:has(#two .title[img-title="kennedy"]:hover) .images #kennedy {
+  opacity: 1;
+  background-color: rgb(4, 7, 24);
+}
+main:has(#two .title[img-title="opera"]:hover) .images #opera {
+  opacity: 1;
+  background-color: rgb(176, 4, 4);
+}
